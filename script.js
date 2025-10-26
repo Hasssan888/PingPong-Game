@@ -9,11 +9,37 @@ const NamePr = document.querySelector('.namePr');
 const BtnSing = document.querySelector('.btn-s');
 const ProfEl = document.querySelector('.profile');
 const BtnLS = document.querySelector('.btn-ls');
+const MenuPro = document.querySelector('.menu-prof');
+const LogOut = document.querySelector('.lout');
+
+
+LogOut.addEventListener('click', () => {
+    ProfEl.innerHTML = ``;
+    BtnLS.innerHTML = `
+        <button class="btn log">LOGIN UP</button>
+        <button class="btn sin">SIGN IN</button>
+    `
+})
+
+ProfEl.addEventListener('mouseenter', () => {
+    MenuPro.classList.add('active');
+})
+
+MenuPro.addEventListener('mouseleave', () => {
+    MenuPro.classList.remove('active');
+})
 
 
 
 BtnSing.addEventListener('click', (e) => {
     e.preventDefault();
+
+    const fullName = NamePr.value.trim();
+    if (fullName === "")
+        return alert("Please enter your name");
+    
+    localStorage.setItem('FullName', fullName);
+
     ProfEl.classList.add('active');
     singPage.classList.remove('active');
     content.classList.remove('blur');
@@ -21,12 +47,22 @@ BtnSing.addEventListener('click', (e) => {
     // BtnLS.classList.add('active');
     BtnLS.innerHTML = ``;
     ProfEl.innerHTML = `
-                        <i class="fa-regular fa-user"></i>
-                        <p class="Full-Name">${NamePr.value}</p>
-                        `;
-    
-    console.log(NamePr.value);
-    console.log(BtnLS);
+        <i class="fa-regular fa-user"></i>
+        <p class="Full-Name">${fullName}</p>
+    `;
+
+});
+
+window.addEventListener('load', () => {
+    const savedName = localStorage.getItem('FullName');
+    if (savedName) {
+        BtnLS.innerHTML = ``;
+        ProfEl.classList.add('active');
+        ProfEl.innerHTML = `
+            <i class="fa-regular fa-user"></i>
+            <p class="Full-Name">${savedName}</p>
+        `;
+    }
 })
 
 // فتح login

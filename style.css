@@ -289,6 +289,86 @@ form .input input {
     opacity: 0;
 }
 
+.log-sin .menu-prof {
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
+    position: absolute;
+    top: 74%;
+    right: 68px;
+    z-index: 2;
+    opacity: 0;
+}
+
+.log-sin .menu-prof.active {
+    opacity: 1;
+}
+
+.log-sin .menu-prof .na-em {
+    border-bottom: 1px solid rgb(67, 65, 65);
+    padding: 10px;
+}
+
+.log-sin .menu-prof .na-em .name-ac,
+.log-sin .menu-prof .na-em .email-ac {
+    font-size: 18px;
+    margin: 0;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.log-sin .menu-prof .na-em .name-ac {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.log-sin .menu-prof .na-em .email-ac {
+    font-size: 15px;
+    color: gray;
+}
+
+.log-sin .menu-prof  ul {
+    /* width: 100%; */
+    /* display: inline-block; */
+    list-style: none;
+    border-bottom: 1px solid rgb(67, 65, 65);
+    padding: 10px;
+    margin: 0;
+}
+
+.log-sin .menu-prof  ul li {
+    /* display: flex; */
+    margin-bottom: 10px;
+    /* background: rgba(128, 128, 128, 0.607); */
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.log-sin .menu-prof  ul li a,
+.log-sin .menu-prof .lout{
+    text-decoration: none;
+    color: #333;
+    font-size: 18px;
+}
+
+.log-sin .menu-prof .lout {
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.log-sin .menu-prof  ul li:hover,
+.log-sin .menu-prof .lout:hover {
+    background: rgba(128, 128, 128, 0.279);
+
+}
+
+.fa-solid {
+    margin-right: 10px;
+    opacity: 0.6;
+}
+
 .log-sin .btn {
     background: transparent;
     color: white;
@@ -319,6 +399,7 @@ form .input input {
     opacity: 0;
 }
 
+
 .landing-page .header-area .container .profile.active {
     opacity: 1;
 }
@@ -346,7 +427,7 @@ form .input input {
 /* CONTENT SECTION */
 .content {
     position: relative;
-    z-index: 2;
+    z-index: 1;
     transition: filter 0.4s ease;
 }
 .content.blur {
